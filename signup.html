@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(120deg, orange, gold);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:360px;
+  background:#fff;
+  padding:30px;
+  border-radius:8px;
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:5px;
+}
+
+.card p{
+  margin-bottom:20px;
+  color:#777;
+}
+
+.card input{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+}
+
+.card button{
+  width:100%;
+  padding:10px;
+  background:orange;
+  border:none;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Admin Students</h2>
+  <p>SIGN UP</p>
+
+  <input type="text" id="name" placeholder="Enter your name">
+  <input type="email" id="email" placeholder="Enter your email">
+  <input type="password" id="password" placeholder="Create password">
+
+  <button onclick="signUp()">SIGN UP</button>
+</div>
+
+<script>
+function signUp(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  if(name==="" || email==="" || password===""){
+    alert("Hamma maydonlarni to‘ldiring!");
+    return;
+  }
+
+  let user = {
+    name:name,
+    email:email,
+    password:password
+  };
+
+  localStorage.setItem("userData", JSON.stringify(user));
+  window.location.href = "profile.html";
+}
+</script>
+
+</body>
+</html>

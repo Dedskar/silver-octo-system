@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(120deg, orange, gold);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:360px;
+  background:#fff;
+  padding:30px;
+  border-radius:8px;
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:20px;
+}
+
+.card p{
+  margin-bottom:10px;
+  font-size:16px;
+}
+
+.card button{
+  width:100%;
+  padding:10px;
+  background:red;
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>User Profile</h2>
+  <p id="name"></p>
+  <p id="email"></p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("userData"));
+
+if(user){
+  document.getElementById("name").innerText = "Name: " + user.name;
+  document.getElementById("email").innerText = "Email: " + user.email;
+}else{
+  window.location.href = "signup.html";
+}
+
+function logout(){
+  localStorage.removeItem("userData");
+  window.location.href = "signup.html";
+}
+</script>
+
+</body>
+</html>

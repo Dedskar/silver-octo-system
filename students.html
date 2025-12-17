@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Students List</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#f0f0f0;
+}
+.container{
+  width:80%;
+  margin:50px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:8px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th, td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+button{
+  padding:5px 10px;
+}
+.add{
+  background:orange;
+  color:#fff;
+  border:none;
+}
+.del{
+  background:red;
+  color:#fff;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Students List</h2>
+  <button class="add" onclick="location.href='add-student.html'">
+    ADD NEW STUDENT
+  </button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let list = document.getElementById("list");
+
+students.forEach((s, i) => {
+  list.innerHTML += `
+    <tr>
+      <td>${s.name}</td>
+      <td>${s.email}</td>
+      <td>${s.phone}</td>
+      <td>
+        <button class="del" onclick="deleteStudent(${i})">Delete</button>
+      </td>
+    </tr>
+  `;
+});
+
+function deleteStudent(index){
+  students.splice(index,1);
+  localStorage.setItem("students", JSON.stringify(students));
+  location.reload();
+}
+</script>
+
+</body>
+</html>
